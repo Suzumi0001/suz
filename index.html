@@ -1,0 +1,1398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff0f3">
+  <title>A Little Gift</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --pink-bg: #fff0f3;
+      --pink: #e84a6f;
+      --pink-dark: #9d174d;
+      --rose: #f6a6b8;
+      --plum: #553344;
+      --muted: #70404f;
+      --paper: #fffdf5;
+      --green: #5b9b68;
+      font-family: Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-width: 320px;
+      min-height: 100%;
+      background: var(--pink-bg);
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--plum);
+      background:
+        radial-gradient(ellipse at 12% 18%, #fffafe 0, transparent 34%),
+        radial-gradient(ellipse at 88% 82%, #fff8ed 0, transparent 32%),
+        linear-gradient(140deg, #fff0f3 0%, #fff7fa 52%, #ffeff4 100%);
+      overflow-x: hidden;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #be4771;
+      outline-offset: 3px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .ambient {
+      position: fixed;
+      z-index: 0;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .ambient-petal {
+      position: absolute;
+      top: var(--start-y);
+      width: var(--size);
+      height: calc(var(--size) * .68);
+      border-radius: 80% 20% 75% 25%;
+      background: var(--petal-color);
+      opacity: .48;
+      animation: petal-float var(--duration) linear var(--delay) infinite;
+    }
+
+    @keyframes petal-float {
+      from {
+        transform: translate3d(0, 0, 0) rotate(0);
+      }
+      to {
+        transform: translate3d(var(--drift), -115vh, 0) rotate(370deg);
+      }
+    }
+
+    #app {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+    }
+
+    .screen-center {
+      display: grid;
+      min-height: 100vh;
+      place-items: center;
+      padding: 28px 18px;
+    }
+
+    .card {
+      width: min(100%, 520px);
+      padding: 34px clamp(22px, 6vw, 42px);
+      border: 1px solid #f2bed0;
+      border-radius: 24px;
+      background: rgb(255 248 250 / 94%);
+      box-shadow: 0 20px 60px rgb(135 48 82 / 13%);
+      text-align: center;
+      backdrop-filter: blur(7px);
+    }
+
+    h1,
+    h2,
+    p {
+      margin-top: 0;
+    }
+
+    h1,
+    h2 {
+      color: var(--pink-dark);
+    }
+
+    .login-title {
+      margin-bottom: 8px;
+      font-size: clamp(26px, 5vw, 34px);
+    }
+
+    .login-copy {
+      margin-bottom: 24px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .form-field {
+      display: block;
+      margin: 15px 0;
+      text-align: left;
+    }
+
+    .form-field span {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--plum);
+      font-weight: 700;
+    }
+
+    .form-field input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid #e6b5c5;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--plum);
+    }
+
+    .primary-button,
+    .soft-button,
+    .menu-button {
+      min-height: 42px;
+      padding: 10px 17px;
+      border: 0;
+      border-radius: 11px;
+      font-weight: 700;
+      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    }
+
+    .primary-button {
+      color: white;
+      background: var(--pink);
+      box-shadow: 0 7px 18px rgb(232 74 111 / 22%);
+    }
+
+    .soft-button,
+    .menu-button {
+      color: #71374b;
+      background: #f8bfd0;
+    }
+
+    .primary-button:hover,
+    .soft-button:hover,
+    .menu-button:hover,
+    .option-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 9px 22px rgb(125 48 79 / 17%);
+    }
+
+    .login-submit {
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .error-message {
+      min-height: 22px;
+      margin: 10px 0 0;
+      color: #b42318;
+      font-size: 14px;
+    }
+
+    .menu-screen {
+      display: grid;
+      min-height: 100vh;
+      place-items: center;
+      padding: 30px 16px;
+    }
+
+    .menu-panel {
+      width: min(100%, 800px);
+      padding: clamp(22px, 4vw, 38px);
+      border: 1px solid #f2bed0;
+      border-radius: 26px;
+      background: rgb(255 248 250 / 93%);
+      box-shadow: 0 22px 65px rgb(135 48 82 / 14%);
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .menu-panel h1 {
+      margin-bottom: 7px;
+      font-size: clamp(28px, 5vw, 39px);
+    }
+
+    .menu-subtitle {
+      margin: 0 0 22px;
+      color: var(--muted);
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .option-card {
+      min-height: 92px;
+      padding: 15px 18px;
+      border: 0;
+      border-radius: 16px;
+      color: var(--plum);
+      text-align: center;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .option-card strong,
+    .option-card span {
+      display: block;
+    }
+
+    .option-card strong {
+      margin-bottom: 6px;
+      font-size: 16px;
+    }
+
+    .option-card span {
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .option-letter { background: #f7b3c5; }
+    .option-bouquet { background: #d9ead8; }
+    .option-question { background: #eadcf3; }
+    .option-ticket { background: #f8e3b2; }
+    .option-exit {
+      grid-column: 1 / -1;
+      width: min(100%, 360px);
+      justify-self: center;
+      background: #e7dce0;
+    }
+
+    .page {
+      min-height: 100vh;
+      padding: 18px clamp(14px, 4vw, 42px) 36px;
+    }
+
+    .page-header {
+      position: relative;
+      display: grid;
+      min-height: 74px;
+      grid-template-columns: 130px 1fr 130px;
+      align-items: center;
+      max-width: 1180px;
+      margin: 0 auto 15px;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      margin: 0 0 4px;
+      font-size: clamp(22px, 4vw, 30px);
+    }
+
+    .page-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .page-header .menu-button {
+      justify-self: start;
+    }
+
+    .page-content {
+      width: min(100%, 1120px);
+      margin: 0 auto;
+      padding: 12px 0;
+    }
+
+    .letter-scene {
+      position: relative;
+      display: grid;
+      min-height: 590px;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 12% 16%, #fff9fb 0 8%, transparent 8.5%),
+        radial-gradient(circle at 91% 76%, #fff8ed 0 10%, transparent 10.5%),
+        rgb(255 247 250 / 50%);
+    }
+
+    .envelope {
+      position: absolute;
+      z-index: 2;
+      bottom: 58px;
+      left: 50%;
+      width: min(84%, 680px);
+      height: 230px;
+      transform: translateX(-50%);
+      border: 3px solid #bd3155;
+      border-radius: 8px;
+      background: #f6a6b8;
+      box-shadow: 0 18px 34px rgb(112 41 70 / 18%);
+    }
+
+    .envelope-front {
+      position: absolute;
+      z-index: 3;
+      inset: 0;
+      background: #e987a5;
+      clip-path: polygon(0 16%, 50% 63%, 100% 16%, 100% 100%, 0 100%);
+      border-radius: inherit;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      z-index: 5;
+      inset: 0 0 auto;
+      height: 78%;
+      background: #f8bfd0;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform .75s ease, z-index .01s linear .38s;
+      backface-visibility: hidden;
+    }
+
+    .envelope-flap.open {
+      z-index: 1;
+      transform: rotateX(180deg);
+    }
+
+    .letter-paper {
+      position: absolute;
+      z-index: 4;
+      bottom: 62px;
+      width: min(80%, 620px);
+      height: min(68vh, 420px);
+      min-height: 340px;
+      padding: 18px;
+      border: 2px solid #e5c7b1;
+      border-radius: 7px;
+      background: var(--paper);
+      box-shadow: 0 10px 30px rgb(112 41 70 / 14%);
+      opacity: 0;
+      transform: translateY(43%);
+      transition: transform .9s cubic-bezier(.2, .75, .25, 1), opacity .35s ease;
+    }
+
+    .letter-paper.rise {
+      opacity: 1;
+      transform: translateY(-10px);
+    }
+
+    .letter-scroll {
+      height: 100%;
+      overflow: auto;
+      color: #553344;
+      font-family: Georgia, serif;
+      font-size: 14px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      scrollbar-color: #e987a5 #fff3f6;
+      scrollbar-width: thin;
+    }
+
+    .opening-note {
+      position: absolute;
+      z-index: 6;
+      bottom: 20px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .bouquet-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 14px;
+      margin: 0 auto 15px;
+      text-align: center;
+    }
+
+    .music-status {
+      min-height: 18px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .bouquet-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 230px;
+      align-items: center;
+      gap: 18px;
+      max-width: 990px;
+      margin: 0 auto;
+      padding: 18px;
+      border: 1px solid #f2bed0;
+      border-radius: 24px;
+      background: rgb(255 248 250 / 78%);
+      box-shadow: 0 16px 42px rgb(135 48 82 / 10%);
+    }
+
+    .flower-field {
+      position: relative;
+      min-height: 470px;
+      overflow: hidden;
+      border-radius: 18px;
+      background: radial-gradient(ellipse at 50% 64%, #fff9fb, #fff3f7 70%);
+    }
+
+    .flower {
+      position: absolute;
+      z-index: 1;
+      left: var(--x);
+      top: var(--y);
+      width: 52px;
+      height: 54px;
+    }
+
+    .flower-stem {
+      position: absolute;
+      top: 35px;
+      left: 24px;
+      width: 4px;
+      height: var(--stem-height);
+      border-radius: 5px;
+      background: linear-gradient(#73aa75, #438a57);
+      transform: rotate(var(--lean));
+      transform-origin: top center;
+    }
+
+    .flower-leaf {
+      position: absolute;
+      z-index: 1;
+      top: 65px;
+      left: 15px;
+      width: 22px;
+      height: 11px;
+      border: 1px solid #438a57;
+      border-radius: 100% 0 100% 0;
+      background: #78b77c;
+      transform: rotate(-24deg);
+    }
+
+    .flower-leaf.second {
+      top: 88px;
+      left: 27px;
+      transform: rotate(30deg) scaleX(-1);
+    }
+
+    .petal-ring {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      animation: flower-sway 4s ease-in-out infinite alternate;
+      animation-delay: var(--sway-delay);
+    }
+
+    .flower-petal {
+      position: absolute;
+      top: 5px;
+      left: 18px;
+      width: 17px;
+      height: 25px;
+      border: 1px solid rgb(157 23 77 / 20%);
+      border-radius: 60% 60% 45% 45%;
+      background: var(--flower-color);
+      transform: rotate(var(--petal-angle)) translateY(-7px);
+      transform-origin: 8px 20px;
+    }
+
+    .flower-center {
+      position: absolute;
+      z-index: 3;
+      top: 16px;
+      left: 18px;
+      width: 18px;
+      height: 18px;
+      border: 1px solid #d9a83e;
+      border-radius: 50%;
+      background: #ffd166;
+    }
+
+    @keyframes flower-sway {
+      from { transform: rotate(-3deg); }
+      to { transform: rotate(3deg); }
+    }
+
+    .bouquet-wrap {
+      position: absolute;
+      z-index: 4;
+      bottom: 18px;
+      left: 50%;
+      width: 250px;
+      height: 155px;
+      border: 2px solid #bd7890;
+      background: linear-gradient(145deg, #f8d4df, #f2a5bb);
+      clip-path: polygon(0 0, 100% 0, 76% 100%, 24% 100%);
+      transform: translateX(-50%);
+    }
+
+    .bouquet-ribbon {
+      position: absolute;
+      z-index: 5;
+      bottom: 98px;
+      left: 50%;
+      width: 72px;
+      height: 26px;
+      border: 2px solid #d9aa42;
+      border-radius: 50%;
+      background: #ffe08a;
+      transform: translateX(-50%);
+    }
+
+    .chocolate-box {
+      position: relative;
+      padding: 22px 15px 18px;
+      border: 3px solid #9d6c2c;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #edd08d, #d9a441);
+      box-shadow: inset 0 0 0 5px rgb(255 248 219 / 30%);
+      text-align: center;
+    }
+
+    .chocolate-box::before {
+      position: absolute;
+      top: -13px;
+      left: -9px;
+      width: calc(100% + 12px);
+      height: 28px;
+      border: 3px solid #9d6c2c;
+      border-radius: 8px;
+      background: #f4d28b;
+      content: "";
+    }
+
+    .chocolate-box h3 {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 13px;
+      color: #70404f;
+      font-family: Georgia, serif;
+      font-size: 19px;
+    }
+
+    .chocolate-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px 7px;
+      justify-items: center;
+    }
+
+    .chocolate {
+      width: 48px;
+      height: 38px;
+      padding: 0;
+      border: 2px solid #3d241d;
+      border-radius: 50%;
+      background:
+        radial-gradient(ellipse at 35% 25%, #c58b5e 0 8%, transparent 9%),
+        linear-gradient(145deg, #8a5035, #4b2924 72%);
+      box-shadow: inset -4px -3px 4px rgb(0 0 0 / 18%), 0 2px 3px rgb(0 0 0 / 12%);
+      transition: transform .15s ease;
+    }
+
+    .chocolate:nth-child(3n + 2) {
+      background:
+        radial-gradient(ellipse at 35% 25%, #d2a06c 0 8%, transparent 9%),
+        linear-gradient(145deg, #75402d, #4b2924 72%);
+    }
+
+    .chocolate:hover {
+      transform: scale(1.12) rotate(-5deg);
+    }
+
+    .chocolate[hidden] {
+      display: none;
+    }
+
+    .chocolate-hint {
+      position: relative;
+      z-index: 1;
+      margin: 13px 0 10px;
+      color: #70404f;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .chocolate-refill {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding: 9px 7px;
+      border: 0;
+      border-radius: 9px;
+      background: #f8bfd0;
+      color: #71374b;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .yum-float {
+      position: absolute;
+      z-index: 5;
+      color: #70404f;
+      font-weight: 800;
+      pointer-events: none;
+      animation: yum-rise .95s ease-out forwards;
+    }
+
+    @keyframes yum-rise {
+      from { opacity: 1; transform: translate(-50%, 0) scale(.85); }
+      to { opacity: 0; transform: translate(-50%, -48px) scale(1.15); }
+    }
+
+    .question-card {
+      width: min(100%, 820px);
+      margin: 0 auto;
+      padding: clamp(22px, 5vw, 42px);
+      border: 1px solid #efd0df;
+      border-radius: 24px;
+      background: rgb(255 249 252 / 86%);
+      text-align: center;
+      box-shadow: 0 18px 48px rgb(135 48 82 / 10%);
+    }
+
+    .question-card h2 {
+      margin-bottom: 8px;
+      font-family: Georgia, serif;
+      font-size: clamp(22px, 4vw, 32px);
+      line-height: 1.35;
+    }
+
+    .question-card p {
+      color: var(--muted);
+    }
+
+    .response-message {
+      min-height: 44px;
+      margin: 18px 0 8px;
+      color: var(--pink-dark);
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .choice-stage {
+      position: relative;
+      width: min(100%, 800px);
+      height: 190px;
+      margin: 0 auto;
+    }
+
+    .choice-button {
+      position: absolute;
+      top: 52px;
+      min-height: 54px;
+      border: 0;
+      border-radius: 14px;
+      font-weight: 800;
+      transition: left .25s ease, top .25s ease, width .25s ease,
+        height .25s ease, font-size .25s ease, transform .2s ease;
+    }
+
+    .yes-button {
+      left: 25%;
+      width: 145px;
+      height: 54px;
+      color: white;
+      background: var(--pink);
+      box-shadow: 0 7px 18px rgb(232 74 111 / 22%);
+    }
+
+    .yes-button:hover {
+      transform: scale(1.04);
+    }
+
+    .no-button {
+      right: 20px;
+      width: 120px;
+      height: 54px;
+      color: var(--plum);
+      background: #eadcf3;
+    }
+
+    .yes-message {
+      margin: 0 auto 12px;
+      color: var(--muted);
+      font-family: Georgia, serif;
+      font-size: clamp(16px, 2.5vw, 20px);
+      line-height: 1.55;
+      text-align: center;
+    }
+
+    .ring-stage {
+      display: grid;
+      min-height: 330px;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 22px;
+      background: radial-gradient(ellipse at center, #fff9fb, #fff0f3 68%);
+    }
+
+    .ring-case {
+      position: relative;
+      width: 330px;
+      height: 260px;
+      perspective: 700px;
+    }
+
+    .case-lid {
+      position: absolute;
+      z-index: 1;
+      top: 10px;
+      left: 36px;
+      width: 258px;
+      height: 148px;
+      border: 4px solid #bd3155;
+      border-radius: 18px 18px 5px 5px;
+      background: linear-gradient(145deg, #f8bfd0, #e987a5);
+      box-shadow: inset 0 0 0 8px rgb(255 240 243 / 30%);
+      transform: rotateX(48deg) translateY(-28px);
+      transform-origin: bottom center;
+    }
+
+    .case-lid::after {
+      position: absolute;
+      inset: 14px;
+      border: 2px solid rgb(255 224 138 / 80%);
+      border-radius: 12px;
+      content: "";
+    }
+
+    .case-base {
+      position: absolute;
+      z-index: 2;
+      bottom: 22px;
+      left: 24px;
+      width: 282px;
+      height: 115px;
+      border: 4px solid #bd3155;
+      border-radius: 8px 8px 22px 22px;
+      background: linear-gradient(#e84a6f, #bd3155);
+      box-shadow: 0 15px 30px rgb(112 41 70 / 20%);
+    }
+
+    .case-cushion {
+      position: absolute;
+      inset: 12px 18px 18px;
+      border-radius: 50%;
+      background: #6e2945;
+      box-shadow: inset 0 5px 12px rgb(0 0 0 / 22%);
+    }
+
+    .ring {
+      position: absolute;
+      z-index: 3;
+      top: 112px;
+      left: 128px;
+      width: 76px;
+      height: 57px;
+      border: 10px solid #d4af37;
+      border-radius: 50%;
+      background: transparent;
+      box-shadow: 0 0 0 2px #f6d876, 0 4px 12px rgb(0 0 0 / 22%);
+      transform: rotate(-12deg);
+    }
+
+    .ring-gem {
+      position: absolute;
+      z-index: 4;
+      top: 103px;
+      left: 155px;
+      width: 24px;
+      height: 24px;
+      border: 2px solid #b8dadd;
+      background: #e9ffff;
+      clip-path: polygon(50% 0, 100% 45%, 50% 100%, 0 45%);
+      filter: drop-shadow(0 2px 2px rgb(0 0 0 / 20%));
+    }
+
+    .destination-form {
+      width: min(100%, 560px);
+      margin: 28px auto;
+      padding: 26px;
+      border: 1px solid #f2bed0;
+      border-radius: 20px;
+      background: rgb(255 249 252 / 90%);
+      text-align: center;
+      box-shadow: 0 15px 38px rgb(135 48 82 / 10%);
+    }
+
+    .destination-form label {
+      display: block;
+      margin-bottom: 15px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .destination-form input {
+      width: min(100%, 390px);
+      min-height: 46px;
+      margin-bottom: 12px;
+      padding: 10px 13px;
+      border: 1px solid #e6b5c5;
+      border-radius: 10px;
+      background: white;
+    }
+
+    .ticket-result {
+      width: min(100%, 780px);
+      margin: 24px auto 0;
+      text-align: center;
+    }
+
+    .ticket-result h2 {
+      color: var(--pink-dark);
+    }
+
+    .ticket-stack {
+      display: grid;
+      gap: 16px;
+      max-width: 580px;
+      margin: 18px auto;
+    }
+
+    .trip-ticket {
+      position: relative;
+      display: grid;
+      min-height: 112px;
+      grid-template-columns: 1fr 70px;
+      align-items: center;
+      padding: 15px 18px;
+      border: 3px solid #bd3155;
+      border-radius: 18px;
+      background: linear-gradient(120deg, #fff9fb, #f4b4c6);
+      box-shadow: 0 12px 24px rgb(135 48 82 / 12%);
+      opacity: 0;
+      text-align: left;
+      transform: translateX(-90px) rotate(-3deg);
+    }
+
+    .trip-ticket.fly {
+      animation: ticket-arrive .75s cubic-bezier(.2, .75, .25, 1) forwards;
+    }
+
+    .trip-ticket:nth-child(2).fly {
+      animation-delay: .18s;
+    }
+
+    @keyframes ticket-arrive {
+      to { opacity: 1; transform: translateX(0) rotate(0); }
+    }
+
+    .trip-ticket::after {
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      right: 84px;
+      border-left: 2px dashed #bd7890;
+      content: "";
+    }
+
+    .trip-ticket strong,
+    .trip-ticket span {
+      display: block;
+    }
+
+    .trip-ticket strong {
+      margin-bottom: 8px;
+      color: var(--pink-dark);
+      letter-spacing: .06em;
+    }
+
+    .ticket-code {
+      color: var(--muted);
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .small-note {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 720px) {
+      .page-header {
+        grid-template-columns: 94px 1fr;
+        gap: 8px;
+        text-align: right;
+      }
+
+      .page-header .menu-button {
+        grid-row: 1 / 3;
+      }
+
+      .page-header > span {
+        display: none;
+      }
+
+      .bouquet-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .flower-field {
+        min-height: 440px;
+      }
+
+      .chocolate-box {
+        width: min(100%, 280px);
+        justify-self: center;
+      }
+
+      .letter-scene {
+        min-height: 620px;
+      }
+
+      .letter-paper {
+        width: 91%;
+        height: 400px;
+        bottom: 55px;
+        padding: 13px;
+      }
+
+      .envelope {
+        bottom: 50px;
+        width: 92%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .option-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .option-exit {
+        grid-column: auto;
+        width: 100%;
+      }
+
+      .menu-panel {
+        padding: 22px 16px;
+      }
+
+      .letter-scene {
+        min-height: 590px;
+      }
+
+      .letter-paper {
+        height: 380px;
+      }
+
+      .choice-stage {
+        height: 190px;
+      }
+
+      .yes-button {
+        left: 7%;
+      }
+
+      .no-button {
+        right: 7%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" id="ambient" aria-hidden="true"></div>
+  <div id="app"></div>
+
+  <script>
+    "use strict";
+
+    const LOGIN_USERNAME = "Jallian";
+    const MUSIC_URL = "https://www.youtube.com/watch?v=Q49pnA4jsp8";
+    const app = document.getElementById("app");
+    const ambient = document.getElementById("ambient");
+    let loggedInName = "";
+
+    const LETTER_MESSAGE = `To my Langga,
+
+Merry Christmas po and Happy New Year po baby langga!! hehehe im sorry po kung natagalan yung gift ko na to po actually patago ko pa to pinag aaralan at ginagawa po since September ko pa po to sinimulan po kaya matagal yung reply ko po yun nag dadahilan lang po ako nun para di mo malaman po im sorry kung ganun ginawa ko pong approach po i know i my hurt you that way but i dont want na ma spoil ka po sa surprise na to po. Dito ko na rin po i kwento paano ko siya ginawa poo soo una po di ko alam actually paano ko siya uumpisahan ng isip lang me ng plan like kung paano yung magiging layout tapos nanood me sa youtube kung paano gumana yung mga code at nung sinubukan kona ang daming kong mali pinag gagawa to the point na di ko na naiintindihan tapos ng googoogle me if na iistuck me sa isang bagay Lalo na sa mga color color and paano lalagyan ng mga button at mga flower and etc poo huhuhu like wahh tapos po soo sooo madami pala ng code na gagawin tapos pag isang mali mo lang mamali na agad lahat and if my bug na isa na nahanap ang hirap hanapin dahil hindi organize yung pinag gagaawa ko huhuhu. I know na madaming nangyari na di maganda satin dalawa and mostly because saakin at sumobra ako and i know how immature and soo childish ko po im sorry po about dun po i really am sorry i regret doing that po im sorry. I know po na maybe nawalan kana ng tiwala or umiba na nafefeel mo saakin dahil dun i would understand i really am sorry po but if you given me a chance magbabago me po na hindi na maulit never na ako mag tatago kung ano talaga nararamdaman ko po aalis na me sa pagigign childish na ganito po im sorry hindi mo po deserve na ma feel at maranasan yung ganun i know po na mdami po ako pag kakamali na nagawa and i want to take a responsible for it and i want na mag bago po para sayu at dahil mahal na mahal po kita im sorry again po i want to redeem myself for what i did po and its okay po if you couldn't forgive me for what i did i completely understand po i hurt you soo much and i did soo much beyond what you never expect po im sorry i really am po. I really am sincerely saying sorry and I really love you and i will do better i will treat you better and i will never gonna do this again po i will not hide anything from you anymore i hope you give me another chance to redeem po i know i ask it many times already but please let me have one po again i really gonna change na hindi na ganito po i promise you that po and im sorry again po i know it might not much compared to what i did and how much hurt i did to you po but i will do my best to change na di na ma ulit at mangyayari to Kahit kalian man po im sorry po and i love you sooo soo much po.`;
+
+    const noMessages = [
+      "Nooo? hala baka na misclick ka lang po",
+      "Ngik bawal yannn pooo",
+      "Luuhhhh ayaw talaga ssabihin na yes ohhhh",
+      "Yan ohhh sooo laki na ng yes sooo liit na ng noo di na yan misclick ay",
+      "Ayyy sinasadya ohhh ni baby ko ohh",
+      "Wag namna poo sige na yesss na pooo :CCC",
+      "Yan oh tinanggal kona yung noooo yes nlng yan :P",
+    ];
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      })[character]);
+    }
+
+    function makeAmbientPetals() {
+      const colors = ["#f8bfd0", "#f7d8e2", "#eadcf3", "#f6d7a7"];
+      for (let index = 0; index < 32; index += 1) {
+        const petal = document.createElement("span");
+        petal.className = "ambient-petal";
+        petal.style.left = `${(index * 137) % 100}%`;
+        petal.style.setProperty("--start-y", `${(index * 97) % 110}vh`);
+        petal.style.setProperty("--size", `${7 + (index % 5) * 2}px`);
+        petal.style.setProperty("--petal-color", colors[index % colors.length]);
+        petal.style.setProperty("--duration", `${13 + (index % 7) * 2}s`);
+        petal.style.setProperty("--delay", `${-(index % 14)}s`);
+        petal.style.setProperty("--drift", `${(index % 2 ? 1 : -1) * (18 + index % 38)}px`);
+        ambient.append(petal);
+      }
+    }
+
+    function renderPage(title, subtitle, content) {
+      app.innerHTML = `
+        <section class="page">
+          <header class="page-header">
+            <button class="menu-button" id="back-to-menu" type="button">← Menu</button>
+            <div>
+              <h1>${escapeHtml(title)}</h1>
+              <p>${escapeHtml(subtitle)}</p>
+            </div>
+            <span aria-hidden="true"></span>
+          </header>
+          <main class="page-content">${content}</main>
+        </section>`;
+      document.getElementById("back-to-menu").addEventListener("click", showMenu);
+      return document.querySelector(".page-content");
+    }
+
+    function showLogin() {
+      app.innerHTML = `
+        <main class="screen-center">
+          <section class="card" aria-labelledby="login-title">
+            <h1 class="login-title" id="login-title">The surprise is waiting for you</h1>
+            <p class="login-copy">Enter your name to open the surprise.</p>
+            <form id="login-form">
+              <label class="form-field">
+                <span>Your name</span>
+                <input id="login-name" name="name" autocomplete="username" required>
+              </label>
+              <p class="error-message" id="login-error" role="alert"></p>
+              <button class="primary-button login-submit" type="submit">Open my surprise</button>
+            </form>
+          </section>
+        </main>`;
+
+      const form = document.getElementById("login-form");
+      const nameInput = document.getElementById("login-name");
+      const error = document.getElementById("login-error");
+      nameInput.focus();
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const name = nameInput.value.trim();
+        if (name.toLocaleLowerCase() !== LOGIN_USERNAME.toLocaleLowerCase()) {
+          error.textContent = "Please enter the name Jallian.";
+          return;
+        }
+        loggedInName = name;
+        showMenu();
+      });
+    }
+
+    function showMenu() {
+      const options = [
+        ["letter", "1  letter just for you", "Open a little note made just for you", "option-letter"],
+        ["bouquet", "2  A bouquet of flowers", "A whole bunch of pink blooms", "option-bouquet"],
+        ["question", "3  One important question", "There's a question I'd love to ask", "option-question"],
+        ["ticket", "4  Ticket?", "Hulaan mo anong ticket hehe", "option-ticket"],
+        ["logout", "5  Logout / Exit", "Close the surprise", "option-exit"],
+      ];
+      app.innerHTML = `
+        <main class="menu-screen">
+          <section class="menu-panel">
+            <h1>The surprise is waiting for you!!!</h1>
+            <p class="menu-subtitle">Which one you want to see first? hehehe</p>
+            <div class="option-grid">
+              ${options.map(([key, title, detail, color]) => `
+                <button class="option-card ${color}" type="button" data-option="${key}">
+                  <strong>${title}</strong><span>${detail}</span>
+                </button>`).join("")}
+            </div>
+          </section>
+        </main>`;
+
+      app.querySelectorAll("[data-option]").forEach((button) => {
+        button.addEventListener("click", () => {
+          switch (button.dataset.option) {
+            case "letter": showLetter(); break;
+            case "bouquet": showBouquet(); break;
+            case "question": showQuestion(); break;
+            case "ticket": showTicketForm(); break;
+            case "logout":
+              loggedInName = "";
+              showLogin();
+              break;
+            default:
+              throw new Error(`Unknown menu option: ${button.dataset.option}`);
+          }
+        });
+      });
+    }
+
+    function showLetter() {
+      const page = renderPage(
+        "A letter for you only for you",
+        "Yes it is made with pure heart and sincerity!",
+        `<section class="letter-scene" aria-label="Opening your letter">
+          <div class="envelope" aria-hidden="true">
+            <div class="envelope-front"></div>
+            <div class="envelope-flap" id="envelope-flap"></div>
+          </div>
+          <article class="letter-paper" id="letter-paper">
+            <div class="letter-scroll" id="letter-content" hidden></div>
+          </article>
+          <p class="opening-note" id="opening-note">Opening your letter...</p>
+        </section>`
+      );
+      const flap = page.querySelector("#envelope-flap");
+      const paper = page.querySelector("#letter-paper");
+      const content = page.querySelector("#letter-content");
+      const note = page.querySelector("#opening-note");
+      content.textContent = LETTER_MESSAGE;
+
+      window.setTimeout(() => {
+        flap.classList.add("open");
+        window.setTimeout(() => {
+          paper.classList.add("rise");
+          window.setTimeout(() => {
+            content.hidden = false;
+            note.textContent = "Take your time reading it. ♡";
+          }, 950);
+        }, 780);
+      }, 250);
+    }
+
+    const flowerPositions = [
+      [10, 145], [20, 115], [30, 150], [40, 112], [50, 145], [60, 112],
+      [70, 150], [80, 115], [90, 150], [14, 220], [24, 195], [34, 225],
+      [44, 190], [54, 225], [64, 190], [74, 225], [84, 195], [94, 220],
+      [34, 75], [54, 70], [74, 78], [44, 270], [64, 265],
+    ];
+    const flowerColors = ["#f27c9b", "#e9a1bd", "#fffdf5", "#cf8ab8"];
+
+    function buildFlowers() {
+      return flowerPositions.map(([x, y], index) => {
+        const lean = ((50 - x) * 0.32).toFixed(1);
+        const stemHeight = Math.max(65, 340 - y);
+        const petals = Array.from({ length: 8 }, (_, petal) =>
+          `<i class="flower-petal" style="--petal-angle:${petal * 45}deg"></i>`
+        ).join("");
+        return `
+          <span class="flower" style="--x:${x}%;--y:${y}px;--lean:${lean}deg;
+            --stem-height:${stemHeight}px;--flower-color:${flowerColors[index % flowerColors.length]};
+            --sway-delay:${(index % 7) * -0.3}s" aria-hidden="true">
+            <i class="flower-stem"></i><i class="flower-leaf"></i>
+            <i class="flower-leaf second"></i>
+            <i class="petal-ring">${petals}<i class="flower-center"></i></i>
+          </span>`;
+      }).join("");
+    }
+
+    function showBouquet() {
+      const page = renderPage(
+        "A bouquet for you",
+        "Pink roses, soft petals, and a little sunshine",
+        `<div class="bouquet-toolbar">
+          <button class="soft-button" id="music-button" type="button">
+            Click me for our music theme
+          </button>
+          <p class="music-status" id="music-status" role="status"></p>
+        </div>
+        <section class="bouquet-layout">
+          <div class="flower-field" aria-label="A bouquet of pink flowers">
+            ${buildFlowers()}
+            <div class="bouquet-wrap"></div>
+            <div class="bouquet-ribbon"></div>
+          </div>
+          <aside class="chocolate-box">
+            <h3>Chocolates</h3>
+            <div class="chocolate-grid" id="chocolate-grid"></div>
+            <p class="chocolate-hint">click mo poo yung chocolates para makain mo po hehe</p>
+            <button class="chocolate-refill" id="refill-chocolates" type="button">
+              want mo pa po madami pa po na chocolates? hehe
+            </button>
+          </aside>
+        </section>`
+      );
+
+      page.querySelector("#music-button").addEventListener("click", () => {
+        const opened = window.open(MUSIC_URL, "_blank", "noopener,noreferrer");
+        page.querySelector("#music-status").textContent = opened
+          ? "Love by wave to earth is ready on YouTube."
+          : "Allow pop-ups to open the YouTube music link.";
+      });
+
+      const grid = page.querySelector("#chocolate-grid");
+      const chocolates = ["#5a3024", "#75402d", "#8a5035", "#4b2924", "#70412d", "#633528"];
+      chocolates.forEach((color, index) => {
+        const chocolate = document.createElement("button");
+        chocolate.type = "button";
+        chocolate.className = "chocolate";
+        chocolate.style.setProperty("--chocolate-color", color);
+        chocolate.setAttribute("aria-label", `Eat chocolate ${index + 1}`);
+        chocolate.addEventListener("click", () => {
+          const box = chocolate.closest(".chocolate-box");
+          const boxRect = box.getBoundingClientRect();
+          const candyRect = chocolate.getBoundingClientRect();
+          const yum = document.createElement("span");
+          yum.className = "yum-float";
+          yum.textContent = "Yum!";
+          yum.style.left = `${candyRect.left - boxRect.left + candyRect.width / 2}px`;
+          yum.style.top = `${candyRect.top - boxRect.top - 4}px`;
+          box.append(yum);
+          chocolate.hidden = true;
+          window.setTimeout(() => yum.remove(), 1000);
+        });
+        grid.append(chocolate);
+      });
+
+      page.querySelector("#refill-chocolates").addEventListener("click", () => {
+        grid.querySelectorAll(".chocolate").forEach((chocolate) => {
+          chocolate.hidden = false;
+        });
+      });
+    }
+
+    function showQuestion() {
+      const page = renderPage(
+        "One important question",
+        "And tell me what your answer is hehehe",
+        `<section class="question-card">
+          <h2>${escapeHtml(loggedInName)}, Will you be my wifey? hehehe</h2>
+          <p>(I dont take no for an answer)</p>
+          <div class="response-message" id="no-response" aria-live="polite"></div>
+          <div class="choice-stage" id="choice-stage">
+            <button class="choice-button yes-button" id="yes-button" type="button">Yes! C:</button>
+            <button class="choice-button no-button" id="no-button" type="button">No :C</button>
+          </div>
+        </section>`
+      );
+      const stage = page.querySelector("#choice-stage");
+      const yesButton = page.querySelector("#yes-button");
+      const noButton = page.querySelector("#no-button");
+      const response = page.querySelector("#no-response");
+      let clicks = 0;
+
+      yesButton.addEventListener("click", showYesResult);
+      noButton.addEventListener("click", () => {
+        clicks += 1;
+        response.textContent = noMessages[clicks - 1];
+
+        const stageWidth = stage.clientWidth;
+        const yesWidth = Math.min(145 + clicks * 18, stageWidth * 0.52);
+        const noWidth = Math.max(15, 120 - clicks * 15);
+        const startLeft = stageWidth * 0.25;
+        const targetLeft = Math.max(5, stageWidth - noWidth - yesWidth - 36);
+        const yesLeft = startLeft + (targetLeft - startLeft) * (clicks / 7);
+        yesButton.style.left = `${yesLeft}px`;
+        yesButton.style.width = `${yesWidth}px`;
+        yesButton.style.height = `${54 + clicks * 3}px`;
+        yesButton.style.top = `${52 - clicks * 2}px`;
+        yesButton.style.fontSize = `${14 + clicks * 2}px`;
+
+        noButton.style.right = "20px";
+        noButton.style.width = `${noWidth}px`;
+        noButton.style.height = `${Math.max(14, 54 - clicks * 5)}px`;
+        noButton.style.fontSize = `${Math.max(4, 14 - clicks)}px`;
+        if (clicks >= 7) {
+          noButton.hidden = true;
+        }
+      });
+    }
+
+    function showYesResult() {
+      renderPage(
+        "YEYYY you said yes wala nang bawian yan ahhh",
+        "Your mine na forever hehehe",
+        `<section class="question-card">
+          <p class="yes-message">Our journey together haven't been perfect, but it's ours and lets take our time to make it perfect shall we poo?. I love you so much and I can't wait to spend the rest of my life with you.</p>
+          <p class="yes-message">I love to see you smile more poo and i want to see you be happy a lot poo!</p>
+          <div class="ring-stage" aria-label="An open ring case holding a ring">
+            <div class="ring-case">
+              <div class="case-lid"></div>
+              <div class="case-base"><div class="case-cushion"></div></div>
+              <div class="ring"></div>
+              <div class="ring-gem"></div>
+            </div>
+          </div>
+        </section>`
+      );
+    }
+
+    function showTicketForm() {
+      const page = renderPage(
+        "Hulaan mo po kung saan us mag dadate hehehe",
+        "My inorder na ako na ticket po for us hehe",
+        `<form class="destination-form" id="destination-form">
+          <label for="destination">hhehe ano kaya</label>
+          <input id="destination" name="destination" autocomplete="off" required>
+          <p class="error-message" id="destination-error" role="alert"></p>
+          <button class="primary-button" type="submit">Turn it into a ticket</button>
+        </form>
+        <section class="ticket-result" id="ticket-result" aria-live="polite"></section>`
+      );
+      const form = page.querySelector("#destination-form");
+      const destinationInput = page.querySelector("#destination");
+      const error = page.querySelector("#destination-error");
+      destinationInput.focus();
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const destination = destinationInput.value.trim();
+        if (!destination) {
+          error.textContent = "hulaan mo nga po ihhh";
+          return;
+        }
+        form.hidden = true;
+        const safeDestination = escapeHtml(destination);
+        const result = page.querySelector("#ticket-result");
+        result.innerHTML = `
+          <h2>Two tickets for ${safeDestination} hehehe i knew it na tama ka hehehe</h2>
+          <div class="ticket-stack">
+            ${["01", "02"].map((number) => `
+              <article class="trip-ticket">
+                <div>
+                  <strong>A SPECIAL TRIP</strong>
+                  <span>To: ${safeDestination}</span>
+                </div>
+                <span class="ticket-code">${number}</span>
+              </article>`).join("")}
+          </div>
+          <p class="small-note">Two tickets, ready for our special trip ♡</p>`;
+        window.requestAnimationFrame(() => {
+          result.querySelectorAll(".trip-ticket").forEach((ticket) => {
+            ticket.classList.add("fly");
+          });
+        });
+      });
+    }
+
+    makeAmbientPetals();
+    showLogin();
+  </script>
+</body>
+</html>
